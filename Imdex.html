@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Rental Playbox PS2, PS3, dan PS4 terbaik dan terpercaya di Martubung, Medan. Layanan cepat, unit aman, harga bersahabat, gratis antar jemput!">
+    <meta name="keywords" content="playbox martubung, rental ps martubung, sewa ps2 ps3 ps4 medan, rental playstation martubung, playbox bang doll">
+    <meta name="author" content="Playbox Martubung">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Playbox Martubung - Rental PlayStation Terpercaya">
+    <meta property="og:description" content="Sewa PS2, PS3, dan PS4 andalan area Martubung. Aman, murah, dan cepat via WhatsApp.">
+    <meta property="og:image" content="aset/logo.png">
+    <meta property="og:url" content="https://boxmartubung.netlify.app">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playbox Martubung</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* ==========================================================================
+           VARIABEL WARNA TEMA (DITAMBAH WARNA KUNING UNTUK BOOKING)
+           ========================================================================== */
+        :root {
+            --warna-primary: #1a1a2e;    
+            --warna-secondary: #161623;  
+            --warna-accent: #e94560;     
+            --warna-tertiary: #0f3460;   
+            --warna-bg-ringan: #f4f4f9;  
+            --warna-teks-terang: #ffffff;
+            --warna-teks-gelap: #1a1a2e;
+            --warna-tersedia: #2ed573;   
+            --warna-booking: #ffa502;    
+            --warna-disewa: #ff4757;     
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--warna-bg-ringan);
+            color: var(--warna-teks-gelap);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+
+        /* ==========================================================================
+           RESTORASI TOTAL HEADER & NAVIGATION
+           ========================================================================== */
+        header {
+            background-color: var(--warna-primary) !important;
+            border-bottom: 3px solid var(--warna-accent) !important;
+            display: block !important; 
+            position: sticky !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            height: 75px !important; 
+            box-sizing: border-box !important;
+            z-index: 99999 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .kotak-logo-kiri {
+            position: absolute !important;
+            top: 50% !important;
+            left: 20px !important; 
+            transform: translateY(-50%) !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            z-index: 100000 !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .logo-img {
+            max-width: 140px;
+            max-height: 45px;
+            object-fit: contain;
+            display: block !important;
+        }
+
+        .tombol-menu-kanan {
+            position: absolute !important;
+            top: 50% !important;
+            right: 20px !important; 
+            transform: translateY(-50%) !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            width: 24px !important;
+            height: 20px !important;
+            cursor: pointer !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            z-index: 100000 !important;
+            outline: none !important;
+        }
+
+        .tombol-menu-kanan span {
+            width: 6px !important;
+            height: 6px !important;
+            background-color: var(--warna-teks-terang) !important;
+            border-radius: 50% !important;
+            margin: 0 auto !important;
+            display: block !important;
+        }
+
+        .tombol-menu-kanan:hover span {
+            background-color: var(--warna-accent) !important;
+        }
+
+        #navbar-box {
+            display: none; 
+            position: absolute !important;
+            top: 75px !important; 
+            right: 20px !important; 
+            background-color: var(--warna-secondary) !important;
+            border: 1px solid rgba(233, 69, 96, 0.3) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4) !important;
+            width: 180px !important;
+            overflow: hidden !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            z-index: 999999 !important;
+        }
+
+        #navbar-box.active {
+            display: block !important;
+            animation: dropdownSlide 0.25s ease forwards;
+        }
+
+        @keyframes dropdownSlide {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-links {
+            display: flex !important;
+            flex-direction: column !important;
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .nav-links li {
+            border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: block !important;
+        }
+
+        .nav-links li:last-child {
+            border-bottom: none !important;
+        }
+
+        .nav-links li a {
+            color: var(--warna-teks-terang) !important;
+            text-decoration: none !important;
+            font-weight: 600 !important;
+            display: block !important;
+            padding: 14px 20px !important;
+            box-sizing: border-box !important;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links li a:hover {
+            background-color: var(--warna-accent) !important;
+            color: var(--warna-teks-terang) !important;
+            padding-left: 25px !important; 
+        }
+
+        /* ==========================================================================
+           HERO & TENTANG SECTION
+           ========================================================================== */
+        .hero {
+            padding: 140px 20px;
+            text-align: center;
+            color: var(--warna-teks-terang);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.85); 
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.85);
+        }
+
+        .btn-anchor {
+            background-color: transparent;
+            color: var(--warna-teks-terang);
+            border: 2px solid var(--warna-teks-terang);
+            padding: 12px 35px;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-anchor:hover {
+            background-color: var(--warna-accent);
+            border-color: var(--warna-accent);
+            box-shadow: 0 0 15px var(--warna-accent);
+        }
+
+        .tentang-section {
+            background-color: #ffffff;
+            padding: 50px 10%;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        .deskripsi-playbox {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #4a5568;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .deskripsi-playbox strong {
+            color: var(--warna-primary);
+        }
+
+        .judul-section {
+            color: var(--warna-primary);
+            text-align: center;
+            margin: 60px 0 30px 0;
+            font-size: 2rem;
+        }
+
+        .judul-section::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--warna-accent);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* ==========================================================================
+           KATALOG PRODUK DENGAN 3 STATUS (READY, BOOK, SEWA)
+           ========================================================================== */
+        .produk-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 0 5%;
+            margin-bottom: 40px;
+        }
+
+        .produk-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #e3e6f0;
+            width: 280px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .produk-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(26, 26, 46, 0.15);
+            border-color: var(--warna-accent);
+        }
+
+        .produk-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover; 
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .produk-card h3 {
+            color: var(--warna-primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            width: 100%;
+        }
+
+        .status-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 20px;
+            background-color: #f8f9fa;
+            padding: 8px 5px;
+            border-radius: 30px;
+            border: 1px solid #e3e6f0;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-tersedia { background-color: var(--warna-tersedia); box-shadow: 0 0 8px var(--warna-tersedia); }
+        .dot-booking { background-color: var(--warna-booking); box-shadow: 0 0 8px var(--warna-booking); }
+        .dot-disewa { background-color: var(--warna-disewa); box-shadow: 0 0 8px var(--warna-disewa); }
+        .teks-tersedia { color: var(--warna-primary); }
+        .teks-booking { color: #b45309; }
+        .teks-disewa { color: #718093; }
+
+        .btn-sewa, .btn-kirim {
+            background-color: var(--warna-accent);
+            color: var(--warna-teks-terang);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-sewa:hover { background-color: var(--warna-tertiary); }
+        .btn-habis { background-color: #a0aec0 !important; color: #ffffff !important; cursor: not-allowed !important; }
+
+        /* ==========================================================================
+           PROMO SECTION
+           ========================================================================== */
+        .promo-section {
+            background-color: #fff1f2; 
+            padding: 50px 5% 60px 5%;
+            border-top: 1px solid #ffe4e6;
+            border-bottom: 1px solid #ffe4e6;
+        }
+
+        .promo-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .promo-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 2px dashed var(--warna-accent); 
+            padding: 25px;
+            width: 280px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.05);
+        }
+
+        .badge-promo {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--warna-accent);
+            color: #fff;
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 8px rgba(233, 69, 96, 0.3);
+        }
+
+        .promo-card h3 { color: var(--warna-primary); margin: 15px 0 10px 0; font-size: 1.4rem; }
+        .promo-card p { font-size: 0.9rem; color: #6b7280; margin-bottom: 15px; }
+        .harga-coret { text-decoration: line-through; color: #a0aec0; font-size: 1rem; margin-bottom: 2px; }
+        .harga-asli { color: var(--warna-tersedia); font-size: 1.6rem; font-weight: bold; margin-bottom: 15px; }
+        
+        .btn-promo {
+            background-color: var(--warna-primary);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        .btn-promo:hover { background-color: var(--warna-accent); }
+
+        /* ==========================================================================
+           LAYANAN, ALUR, KONTAK, DAN MAPS MAP
+           ========================================================================== */
+        .layanan-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; padding: 0 5% 60px 5%; }
+        .layanan-box { background: #ffffff; padding: 30px; border-radius: 12px; text-align: center; width: 250px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .layanan-box h3 { color: var(--warna-accent); margin-top: 0; }
+
+        .info-sewa-section { background-color: var(--warna-primary); color: var(--warna-teks-terang); padding: 60px 5%; text-align: center; }
+        .info-sewa-section .judul-section { color: var(--warna-teks-terang); }
+        .alur-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 40px; }
+        .alur-card { background: rgba(255, 255, 255, 0.05); padding: 25px; border-radius: 12px; width: 220px; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .alur-card .nomor { background-color: var(--warna-accent); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin: 0 auto 15px auto; font-size: 1.2rem; }
+
+        .kontak-container { display: flex; justify-content: center; gap: 50px; flex-wrap: wrap; padding: 0 5% 60px 5%; }
+        .kontak-info { flex: 1; max-width: 400px; }
+        .kontak-info p { font-size: 1.1rem; line-height: 1.6; }
+        .sosmed-link { display: inline-block; margin-top: 15px; color: #fff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .peta-box { flex: 1; max-width: 500px; min-width: 300px; height: 300px; background-color: #ddd; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
+        /* ==========================================================================
+           POP-UP MODAL FORM & ID BOOKING BOX STYLING
+           ========================================================================== */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 999999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .close-btn { position: absolute; right: 20px; top: 15px; font-size: 30px; font-weight: bold; color: #aaa; cursor: pointer; }
+        .close-btn:hover { color: var(--warna-accent); }
+        .judul-form { margin-bottom: 25px; color: var(--warna-primary); font-size: 1.6rem; border-bottom: 2px solid #f0f0f5; padding-bottom: 10px; }
+        
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-group input[type="text"], .form-group input[type="tel"], .form-group input[type="file"], .form-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+
+        /* Style Khusus Kotak ID Tampilan */
+        .box-id-booking {
+            background-color: #fffbeb;
+            border: 2px dashed var(--warna-booking);
+            color: #b45309;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .jaminan-container { display: flex; gap: 15px; margin-top: 5px; }
+        .checkbox-label { display: flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer; background: #f4f4f9; padding: 8px 12px; border-radius: 6px; border: 1px solid #ddd; }
+        .error-text { color: var(--warna-accent); font-size: 0.85rem; margin-top: 5px; display: none; }
+        
+        .peraturan-box { background-color: #f8f9fa; border: 1px solid #e3e6f0; border-radius: 8px; padding: 15px; max-height: 150px; overflow-y: auto; margin: 20px 0; text-align: left; font-size: 0.9rem; }
+        .peraturan-box h3 { font-size: 1rem; color: var(--warna-accent); margin-bottom: 10px; text-align: center; }
+        .checkbox-setuju { display: flex; align-items: flex-start; gap: 8px; font-size: 0.9rem; margin-bottom: 20px; text-align: left; }
+        
+        .total-pembayaran { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; margin-bottom: 20px; background: #f4f4f9; padding: 10px; border-radius: 8px; }
+        #total-harga { color: var(--warna-accent); }
+
+        footer { background-color: var(--warna-secondary); color: #aaaaaa; text-align: center; padding: 25px; font-size: 0.9rem; border-top: 2px solid var(--warna-accent); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="kotak-logo-kiri">
+            <img src="aset/logo.png" alt="Logo Playbox" class="logo-img">
+        </div>
+
+        <button class="tombol-menu-kanan" onclick="toggleMenu()" aria-label="Buka Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="navbar-box">
+            <ul class="nav-links">
+                <li><a href="#home-top" onclick="tutupMenuAtas()">Home</a></li>
+                <li><a href="#layanan" onclick="tutupMenuAtas()">Layanan</a></li>
+                <li><a href="#promosi" onclick="tutupMenuAtas()">Promo</a></li>
+                <li><a href="#info-sewa" onclick="tutupMenuAtas()">Info Sewa</a></li>
+                <li><a href="#kontak" onclick="tutupMenuAtas()">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="home-top"></div>
+        
+        <section class="hero" style="background-image: linear-gradient(rgba(26, 26, 46, 0.75), rgba(26, 26, 46, 0.75)), url('aset/bg-hero.jpg');">
+            <h1>Selamat Datang di Website Playbox Martubung</h1>
+            <p>Sewa Playstation andalan area Martubung yang aman, cepat, dan terpercaya.</p>
+            <a href="#layanan" class="btn-anchor">Sewa Sekarang</a>
+        </section>
+
+        <section class="tentang-section">
+            <p class="deskripsi-playbox">
+                <strong>Playbox Martubung</strong> merupakan penyedia layanan rental PlayStation box andalan yang berlokasi strategis di kawasan Martubung, Medan. Kami berkomitmen menyajikan pengalaman hiburan digital terbaik dan berkelas bagi para gamer melalui penyediaan unit konsol yang selalu prima, pengontrol (stik) yang responsif, serta pustaka permainan yang diperbarui secara berkala. Berfokus penuh pada kenyamanan dan kepuasan pelanggan, Playbox Martubung hadir dengan sistem verifikasi berkas yang ringkas, penawaran harga yang kompetitif, serta fasilitas layanan <strong>Gratis Antar-Jemput</strong> langsung ke depan pintu rumah Anda khusus untuk wilayah Martubung dan sekitarnya.
+            </p>
+        </section>
+
+        <section id="layanan" class="produk-section">
+            <h2 class="judul-section">Katalog Konsol Kami</h2>
+
+            <div class="produk-container">
+                <div class="produk-card">
+                    <img src="aset/ps2.jpg" alt="PS2" class="produk-img">
+                    <h3>Playbox PS2</h3>
+                    <div class="status-container">
+                        <div class="status-item">
+                            <span class="dot dot-tersedia"></span>
+                            <span class="teks-tersedia">Ready: <span id="stok-ready-ps2">0</span></span>
+                        </div>
+                        <div class="status-item">
+                            <span class="dot dot-booking"></span>
+                            <span class="teks-booking">Book: <span id="stok-book-ps2">0</span></span>
+                        </div>
+                        <div class="status-item">
+                            <span class="dot dot-disewa"></span>
+                            <span class="teks-disewa">Sewa: <span id="stok-sewa-ps2">0</span></span>
+                        </div>
+                    </div>
+                    <button class="btn-sewa" id="btn-sewa-ps2" onclick="bukaFormSewa('ps2')">Sewa Sekarang</button>
+                </div>
+
+                <div class="produk-card">
+                    <img src="aset/ps3.jpg" alt="PS3" class="produk-img">
+                    <h3>Playbox PS3</h3>
+                    <div class="status-container">
+                        <div class="status-item">
+                            <span class="dot dot-tersedia"></span>
+                            <span class="teks-tersedia">Ready: <span id="stok-ready-ps3">0</span></span>
+                        </div>
+                        <div class="status-item">
+                            <span class="dot dot-booking"></span>
+                            <span class="teks-booking">Book: <span id="stok-book-ps3">0</span></span>
+                        </div>
+                        <div class="status-item">
+                            <span class="dot dot-disewa"></span>
+                            <span class="teks-disewa">Sewa: <span id="stok-sewa-ps3">0</span></span>
+                        </div>
+                    </div>
+                    <button class="btn-sewa" id="btn-sewa-ps3" onclick="bukaFormSewa('ps3')">Sewa Sekarang</button>
+                </div>
+  
+                <div class="produk-card">
+                    <img src="aset/ps4.jpg" alt="PS4" class="produk-img">
+                    <h3>Playbox PS4</h3>
+                    <div class="status-container">
+                        <div class="status-item">
+                            <span class="dot dot-tersedia"></span>
+                            <span class="teks-tersedia">Ready: <span id="stok-ready-ps4">0</span></span>
+                        </div>
+                        <div class="status-item">
+                            <span class="dot dot-booking"></span>
+                            <span class="teks-booking">Book: <span id="stok-book-ps4">0</span></span>
+                        </div>
+                        <div class="status-item">
+                            <span class="dot dot-disewa"></span>
+                            <span class="teks-disewa">Sewa: <span id="stok-sewa-ps4">0</span></span>
+                        </div>
+                    </div>
+                    <button class="btn-sewa" id="btn-sewa-ps4" onclick="bukaFormSewa('ps4')">Sewa Sekarang</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="promosi" class="promo-section">
+            <h2 class="judul-section">Paket Promo Hemat</h2>
+            <div class="promo-container">
+                <div class="promo-card">
+                    <div class="badge-promo">BEST VALUE</div>
+                    <h3>PS3 Hemat 3 Hari</h3>
+                    <p>Sewa santai main puas di rumah tanpa buru-buru dipulangkan.</p>
+                    <div class="harga-coret">Rp 195.000</div>
+                    <div class="harga-asli">Rp 190.000</div>
+                    <button class="btn-promo" id="btn-promo-ps3-3h" onclick="bukaFormPromo('ps3', 190000)">Klaim Promo</button>
+                </div>
+
+                <div class="promo-card">
+                    <div class="badge-promo">POPULER</div>
+                    <h3>PS4 Puas 5 Hari</h3>
+                    <p>Paket terbaik untuk mabar maraton menghabiskan game petualangan.</p>
+                    <div class="harga-coret">Rp 500.000</div>
+                    <div class="harga-asli">Rp 480.000</div>
+                    <button class="btn-promo" id="btn-promo-ps4-5h" onclick="bukaFormPromo('ps4', 480000)">Klaim Promo</button>
+                </div>
+
+                <div class="promo-card">
+                    <div class="badge-promo">SUPER HEMAT</div>
+                    <h3>PS4 Sultan 7 Hari</h3>
+                    <p>Diskon paling besar! Puas bermain penuh selama satu minggu penuh.</p>
+                    <div class="harga-coret">Rp 700.000</div>
+                    <div class="harga-asli">Rp 600.000</div>
+                    <button class="btn-promo" id="btn-promo-ps4-7h" onclick="bukaFormPromo('ps4', 600000)">Klaim Promo</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="keunggulan-section">
+            <h2 class="judul-section">Mengapa Memilih Playbox?</h2>
+            <div class="layanan-grid">
+                <div class="layanan-box">
+                    <h3>Gratis Antar Jemput</h3>
+                    <p>Khusus area Martubung dan sekitarnya, unit kami antar langsung sampai ke rumah.</p>
+                </div>
+                <div class="layanan-box">
+                    <h3>Unit & Game Update</h3>
+                    <p>Kondisi mesin prima bersuhu dingin, stik empuk nyaman dipakai.</p>
+                </div>
+                <div class="layanan-box">
+                    <h3>Pelayanan Cepat</h3>
+                    <p>Proses verifikasi berkas tidak bertele-tele, pesanan diproses responsif.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="info-sewa" class="info-sewa-section">
+            <h2 class="judul-section">Alur Cara Penyewaan</h2>
+            <div class="alur-container">
+                <div class="alur-card"><div class="nomor">1</div><h4>Pilih Unit</h4><p>Pilih tipe konsol favorit Anda di katalog atas.</p></div>
+                <div class="alur-card"><div class="nomor">2</div><h4>Isi Formulir</h4><p>Lengkapi biodata diri serta pilih 2 kartu identitas asli.</p></div>
+                <div class="alur-card"><div class="nomor">3</div><h4>Kirim WhatsApp</h4><p>Sistem otomatis mengarahkan data ke nomor kontak resmi admin.</p></div>
+                <div class="alur-card"><div class="nomor">4</div><h4>Unit Diantar</h4><p>Admin memverifikasi berkas, lalu kurir meluncur mengantarkan unit.</p></div>
+            </div>
+        </section>
+
+        <section id="kontak" class="kontak-section">
+            <h2 class="judul-section">Hubungi Kontak Kami</h2>
+            <div class="kontak-container">
+                <div class="kontak-info">
+                    <h3>Playbox Martubung</h3>
+                    <p><strong>Lokasi Operasional:</strong> Martubung, Kec. Medan Labuhan, Kota Medan, Sumatera Utara.</p>
+                    <p><strong>Jam Kerja:</strong> Setiap Hari (08:00 - 22:00 WIB)</p>
+                    <a href="https://instagram.com/MemeTherapy.id" target="_blank" class="sosmed-link">Follow Instagram Kami</a>
+                </div>
+                <div class="peta-box">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15926.347571384074!2d98.67389814458005!3d3.681156699999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30312f004a3bb2c3%3A0xc47e30fc2fcc3bba!2sMartubung%2C%20Kec.%20Medan%20Labuhan%2C%20Kota%20Medan%2C%20Sumatera%20Utara!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="tutupFormSewa()">×</span>
+            <h2 class="judul-form">Formulir Pemesanan Sewa</h2>
+            
+            <form id="rental-form">
+                <div class="form-group">
+                    <label>ID Pemesanan Anda (Otomatis):</label>
+                    <div id="tampilan-id-booking" class="box-id-booking">GENERATING ID...</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama Anda" maxlength="50" pattern="[A-Za-z\s]+" title="Nama hanya boleh berisi huruf dan spasi" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp">Nomor WhatsApp</label>
+                    <input type="tel" id="whatsapp" placeholder="Contoh: 081234567890" minlength="10" maxlength="15" pattern="[0-9]+" title="Nomor WhatsApp hanya boleh berisi angka" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="konsol">Pilih Konsol Playbox</label>
+                    <select id="konsol" required onchange="updateOpsiDurasi()">
+                        <option value="">-- Pilih Konsol --</option>
+                        <option value="ps2">Playbox PS2</option>
+                        <option value="ps3">Playbox PS3</option>
+                        <option value="ps4">Playbox PS4</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="durasi">Durasi Sewa</label>
+                    <select id="durasi" required disabled onchange="updateHargaLive()">
+                        <option value="">-- Pilih Konsol Terlebih Dahulu --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Jaminan Identitas Asli (Wajib Pilih Minimal 2):</label>
+                    <div class="jaminan-container">
+                        <label class="checkbox-label"><input type="checkbox" name="jaminan" value="KTP" class="jaminan-cb"> KTP Asli</label>
+                        <label class="checkbox-label"><input type="checkbox" name="jaminan" value="KK" class="jaminan-cb"> KK Asli</label>
+                        <label class="checkbox-label"><input type="checkbox" name="jaminan" value="SIM" class="jaminan-cb"> SIM Asli</label>
+                    </div>
+                    <span id="error-jaminan" class="error-text">Silakan pilih minimal 2 jaminan berkas asli!</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="foto-berkas">Upload Foto Identitas/Berkas Pendukung (Maks 5MB):</label>
+                    <input type="file" id="foto-berkas" accept="image/*" onchange="validasiUkuranFile(this)">
+                    <span id="error-file" class="error-text">File terlalu besar! Maksimal ukuran file adalah 5MB.</span>
+                </div>
+
+                <div class="peraturan-box">
+                    <h3>PERATURAN & PERJANJIAN SEWA</h3>
+                    <strong>KEWAJIBAN PENYEWA:</strong>
+                    <ol>
+                        <li>Menjaga unit dalam kondisi baik.</li>
+                        <li>Tidak memindahtangankan kepada pihak lain.</li>
+                        <li>Tidak membongkar atau memodifikasi perangkat.</li>
+                        <li>Bertanggung jawab atas kerusakan atau kehilangan.</li>
+                    </ol>
+                </div>
+
+                <div class="checkbox-setuju">
+                    <input type="checkbox" id="setuju-syarat" required>
+                    <label for="setuju-syarat">Saya membaca, memahami, dan menyetujui seluruh persyaratan sewa di atas.</label>
+                </div>
+
+                <div class="total-pembayaran">
+                    <span>Total Biaya:</span>
+                    <span id="total-harga">Rp 0</span>
+                </div>
+
+                <button type="submit" class="btn-kirim">Kirim Pesanan via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <footer><p>© 2026 PlayBox. All Rights Reserved.</p></footer>
+
+    <script>
+        // DATA MASTER UNTUK STOK (Ubah angka di sini untuk manajemen stok harian)
+        const dataStokPlaybox = {
+            ps2: { ready: 3, book: 0, sewa: 2 },
+            ps3: { ready: 5, book: 0, sewa: 1 },
+            ps4: { ready: 2, book: 0, sewa: 4 }
+        };
+
+        // Render data stok ke elemen HTML secara dinamis
+        function renderUpdateStokKeWeb() {
+            for (const tipePs in dataStokPlaybox) {
+                const nilaiReady = dataStokPlaybox[tipePs].ready;
+                const nilaiBook = dataStokPlaybox[tipePs].book;
+                const nilaiSewa = dataStokPlaybox[tipePs].sewa;
+
+                document.getElementById(`stok-ready-${tipePs}`).innerText = nilaiReady;
+                document.getElementById(`stok-book-${tipePs}`).innerText = nilaiBook;
+                document.getElementById(`stok-sewa-${tipePs}`).innerText = nilaiSewa;
+
+                const tombolSewaKatalog = document.getElementById(`btn-sewa-${tipePs}`);
+                if (nilaiReady <= 0) {
+                    tombolSewaKatalog.innerText = "Stok Kosong";
+                    tombolSewaKatalog.classList.add("btn-habis");
+                    tombolSewaKatalog.disabled = true;
+                } else {
+                    tombolSewaKatalog.innerText = "Sewa Sekarang";
+                    tombolSewaKatalog.classList.remove("btn-habis");
+                    tombolSewaKatalog.disabled = false;
+                }
+            }
+        }
+        document.addEventListener("DOMContentLoaded", renderUpdateStokKeWeb);
+
+        // ID Booking Generator
+        let idBookingGlobal = "";
+        function buatIdBookingOtomatis() {
+            const tanggal = new Date();
+            const formatTanggal = tanggal.getFullYear().toString().substring(2) + 
+                                  ("0" + (tanggal.getMonth() + 1)).slice(-2) + 
+                                  ("0" + tanggal.getDate()).slice(-2);
+            const teksAcak = Math.random().toString(36).substring(2, 5).toUpperCase();
+            idBookingGlobal = `BOX-${formatTanggal}-${teksAcak}`;
+            document.getElementById("tampilan-id-booking").innerText = idBookingGlobal;
+        }
+
+        // Fungsi Navbar Menu
+        const navbarBox = document.getElementById('navbar-box');
+        function toggleMenu() { navbarBox.classList.toggle('active'); }
+        function tutupMenuAtas() { navbarBox.classList.remove('active'); }
+        window.addEventListener('click', function(e) {
+            const menuToggle = document.querySelector('.tombol-menu-kanan');
+            if (navbarBox && menuToggle && !navbarBox.contains(e.target) && !menuToggle.contains(e.target)) {
+                tutupMenuAtas();
+            }
+        });
+
+        // Struktur Harga Lengkap Paket Rental
+        const pricelist = {
+            ps2: [
+                { hari: 1, harga: 25000, teks: "1 Hari - Rp 25.000" },
+                { hari: 3, harga: 75000, teks: "3 Hari - Rp 75.000" },
+                { hari: 5, harga: 120000, teks: "5 Hari - Rp 120.000" },
+                { hari: 7, harga: 160000, teks: "7 Hari - Rp 160.000" }
+            ],
+            ps3: [
+                { hari: 1, harga: 65000, teks: "1 Hari - Rp 65.000" },
+                { hari: 3, harga: 190000, teks: "3 Hari - Rp 190.000" },
+                { hari: 5, harga: 250000, teks: "5 Hari - Rp 250.000" },
+                { hari: 7, harga: 440000, teks: "7 Hari - Rp 440.000" }
+            ],
+            ps4: [
+                { hari: 1, harga: 100000, teks: "1 Hari - Rp 100.000" },
+                { hari: 3, harga: 300000, teks: "3 Hari - Rp 300.000" },
+                { hari: 5, harga: 480000, teks: "5 Hari - Rp 480.000" },
+                { hari: 7, harga: 600000, teks: "7 Hari - Rp 600.000" }
+            ]
+        };
+
+        const modal = document.getElementById('booking-modal');
+        const selectKonsol = document.getElementById('konsol');
+        const selectDurasi = document.getElementById('durasi');
+        const totalHargaTxt = document.getElementById('total-harga');
+        const formRental = document.getElementById('rental-form');
+
+        function bukaFormSewa(jenisKonsol) {
+            modal.style.display = "block";
+            selectKonsol.value = jenisKonsol;
+            buatIdBookingOtomatis();
+            updateOpsiDurasi();
+        }
+
+        function bukaFormPromo(jenisKonsol, hargaPromo) {
+            modal.style.display = "block";
+            selectKonsol.value = jenisKonsol;
+            buatIdBookingOtomatis();
+            updateOpsiDurasi();
+            setTimeout(() => { selectDurasi.value = hargaPromo; updateHargaLive(); }, 50);
+        }
+
+        function tutupFormSewa() { modal.style.display = "none"; }
+
+        function updateOpsiDurasi() {
+            const infoKonsol = selectKonsol.value;
+            selectDurasi.innerHTML = '<option value="">-- Pilih Durasi --</option>';
+            selectDurasi.disabled = true;
+            totalHargaTxt.innerText = "Rp 0";
+
+            if (infoKonsol && pricelist[infoKonsol]) {
+                selectDurasi.disabled = false;
+                pricelist[infoKonsol].forEach(item => {
+                    const option = document.createElement('option');
+                    option.value = item.harga;
+                    option.setAttribute('data-hari', item.hari);
+                    option.textContent = item.teks;
+                    selectDurasi.appendChild(option);
+                });
+            }
+        }
+
+        function updateHargaLive() {
+            const hargaDipilih = selectDurasi.value;
+            totalHargaTxt.innerText = hargaDipilih ? "Rp " + parseInt(hargaDipilih).toLocaleString('id-ID') : "Rp 0";
+        }
+
+        function validasiUkuranFile(input) {
+            const file = input.files[0];
+            const errorFile = document.getElementById('error-file');
+            if (file && (file.size / (1024 * 1024) > 5)) {
+                errorFile.style.display = 'block';
+                input.value = ""; 
+                alert("File gambar maksimal 5MB!");
+            } else {
+                errorFile.style.display = 'none';
+            }
+        }
+
+        // Skenario Pengiriman Data dan Konfirmasi Balik
+        let sedangMengirim = false;
+        formRental.onsubmit = function(e) {
+            e.preventDefault();
+            if (sedangMengirim) return;
+
+            const checkboxesJaminan = document.querySelectorAll('.jaminan-cb:checked');
+            const errorText = document.getElementById('error-jaminan');
+            if (checkboxesJaminan.length < 2) {
+                errorText.style.display = 'block';
+                return;
+            } else { errorText.style.display = 'none'; }
+
+            // Simulasi lokal: Kurangi ready, tambah ke booking secara real-time di web
+            const tipeDipilih = selectKonsol.value;
+            if(dataStokPlaybox[tipeDipilih].ready > 0){
+                dataStokPlaybox[tipeDipilih].ready--;
+                dataStokPlaybox[tipeDipilih].book++;
+                renderUpdateStokKeWeb();
+            }
+
+            const nama = document.getElementById('nama').value.replace(/[/\\<>]/g, "");
+            const whatsapp = document.getElementById('whatsapp').value.replace(/[^0-9]/g, "");
+            const namaKonsol = selectKonsol.options[selectKonsol.selectedIndex].text;
+            const opsiDurasi = selectDurasi.options[selectDurasi.selectedIndex];
+            const totalBayar = totalHargaTxt.innerText;
+            const jumlahHari = opsiDurasi.getAttribute('data-hari');
+
+            let daftarJaminan = [];
+            checkboxesJaminan.forEach(cb => daftarJaminan.push(cb.value));
+
+            const nomorAdmin = "6285169107421"; 
+            const teksPesanan = `*PESANAN SEWA BARU - PLAYBOX MARTUBUNG*\n` +
+                                `-----------------------------------------\n` +
+                                `*ID Booking:* ${idBookingGlobal}\n` +
+                                `*Status Sesi:* 🟡 BOOKING (MENUNGGU KONFIRMASI)\n\n` +
+                                `*Nama Penyewa:* ${nama}\n` +
+                                `*No. WhatsApp:* ${whatsapp}\n` +
+                                `*Unit Sewa:* ${namaKonsol}\n` +
+                                `*Durasi Sewa:* ${jumlahHari} Hari\n` +
+                                `*Jaminan:* ${daftarJaminan.join(' & ')}\n` +
+                                `*Total Biaya:* ${totalBayar}\n` +
+                                `-----------------------------------------\n\n` +
+                                `*LINK VERIFIKASI ADMIN (KLIK JIKA DITERIMA):*\n` +
+                                `https://wa.me/${whatsapp}?text=${encodeURIComponent('Halo ' + nama + ', pesanan Anda dengan *ID ' + idBookingGlobal + '* telah disetujui! 🟢 Status berubah: SEWA AKTIF. Unit Playbox segera diantarkan ke lokasi.')}`;
+
+            sedangMengirim = true;
+            const tombolKirim = document.querySelector('.btn-kirim');
+            tombolKirim.innerText = "Mengalihkan ke WhatsApp...";
+            window.open(`https://api.whatsapp.com/send?phone=${nomorAdmin}&text=${encodeURIComponent(teksPesanan)}`, '_blank');
+
+            setTimeout(() => {
+                sedangMengirim = false;
+                tombolKirim.innerText = "Kirim Pesanan via WhatsApp";
+                tutupFormSewa();
+            }, 3000);
+        };
+    </script>
+</body>
+</html>
